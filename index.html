@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Website Resep Masakan Sederhana</title>
+  <!-- Sambungkan ke CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <!-- Header -->
@@ -20,7 +22,7 @@
   </header>
 
   <!-- Konten Utama -->
-  <main>
+  <main class="container">
     <!-- Section Beranda -->
     <section id="beranda">
       <h2>Selamat Datang</h2>
@@ -36,15 +38,17 @@
     <!-- Section Resep -->
     <section id="resep">
       <h2>Kumpulan Resep</h2>
-      
-      <article>
+
+      <article class="card card-featured">
         <h3>Resep Nasi Goreng Sederhana</h3>
         <p>Deskripsi singkat resep nasi goreng.</p>
+        <a href="#" class="btn btn-primary">Lihat Resep</a>
       </article>
 
-      <article>
+      <article class="card">
         <h3>Resep Ayam Goreng Tepung</h3>
         <p>Deskripsi singkat resep ayam goreng.</p>
+        <a href="#" class="btn btn-primary">Lihat Resep</a>
       </article>
     </section>
 
