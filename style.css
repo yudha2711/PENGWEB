@@ -71,33 +71,54 @@ section {
   box-shadow: 0 2px 6px rgba(0,0,0,0.08);
 }
 
-/* === Card Resep === */
-.card {
-  background-color: #fff;
-  border-radius: 8px;
-  padding: 1rem;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-  border: 1px solid #ffe0b2;
-}
-
-.card-featured {
-  border-left: 5px solid #ff9800;
-}
-
-/* Grid untuk kumpulan resep */
+/* === Bagian Kumpulan Resep === */
 #resep {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* kartu otomatis */
+  gap: 2rem;
+  padding-top: 1rem;
 }
 
+/* Card resep */
 #resep article {
   background-color: #fff;
-  border-radius: 10px;
-  padding: 1rem;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
   border: 1px solid #ffe0b2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
+/* Efek hover supaya menarik */
+#resep article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* Judul resep */
+#resep article h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: #e65100;
+}
+
+/* Tombol di dalam card */
+#resep article .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+#resep article img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+}
+
 
 /* === Tombol === */
 .btn {
