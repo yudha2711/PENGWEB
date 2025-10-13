@@ -35,13 +35,16 @@ document.addEventListener('DOMContentLoaded', () => {
 // 1) Smooth scrolling for nav links
 // ======================================================
 function initSmoothScroll() {
-  const navLinks = $$('#beranda, #tentang, #resep, #kontak'); // fallback no-op
   // Instead use nav anchor links
   const anchors = $$('nav a[href^="#"]');
   anchors.forEach(a => {
     a.addEventListener('click', (e) => {
+      const href = a.getAttribute('href');
+      // Skip jika link menuju halaman PHP dengan query string
+      if (href.includes('.php') || href.includes('?')) return;
+      
       e.preventDefault();
-      const targetId = a.getAttribute('href').slice(1);
+      const targetId = href.slice(1);
       const target = document.getElementById(targetId);
       if (target) {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -352,54 +355,18 @@ const resepData = [
 
 // Tampilkan resep ke #resep
 const resepContainer = document.getElementById('resep');
-resepData.forEach(item => {
-  const card = document.createElement('article');
-  card.innerHTML = `
-    <img src="${item.img}" alt="${item.title}">
-    <h3>${item.title}</h3>
-    <p>${item.desc}</p>
-    <a href="${item.link}" class="btn btn-primary">Lihat Resep</a>
-  `;
-  resepContainer.appendChild(card);
-});
-
-// Dark mode toggle
-const toggleModeBtn = document.getElementById('toggleMode');
-toggleModeBtn.addEventListener('click', () => {
-  document.body.classList.toggle('dark-mode');
-  toggleModeBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️ Light Mode' : '🌙 Dark Mode';
-});
-
-// Tambahkan gaya dark-mode via JS (bisa juga di CSS file)
-const styleDark = document.createElement('style');
-styleDark.textContent = `
-  body.dark-mode {
-    background-color: #121212;
-    color: #eee;
-  }
-  body.dark-mode header {
-    background-color: #333;
-  }
-  body.dark-mode section {
-    background-color: #1e1e1e;
-  }
-  body.dark-mode footer {
-    background-color: #333;
-  }
-  body.dark-mode #resep article {
-    background-color: #1e1e1e;
-    border-color: #444;
-  }
-  body.dark-mode h1, 
-  body.dark-mode h2,
-  body.dark-mode h3,
-  body.dark-mode a {
-    color: #ff9800;
-  }
-`;
-document.head.appendChild(styleDark);
-
-
+if (resepContainer) {
+  resepData.forEach(item => {
+    const card = document.createElement('article');
+    card.innerHTML = `
+      <img src="${item.img}" alt="${item.title}">
+      <h3>${item.title}</h3>
+      <p>${item.desc}</p>
+      <a href="${item.link}" class="btn btn-primary">Lihat Resep</a>
+    `;
+    resepContainer.appendChild(card);
+  });
+}
 
 // ======================================================
 // End of script.js
